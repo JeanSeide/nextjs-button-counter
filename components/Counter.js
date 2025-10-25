@@ -85,4 +85,3 @@ export default function Counter({ initialCount = 0, initialStep = 1 }) {
       </p>
     </div>
   );
-}

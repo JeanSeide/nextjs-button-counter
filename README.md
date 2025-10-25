@@ -62,4 +62,4 @@ The reusable `Counter` component meets all specified requirements:
 ## Known Issues / Limitations
 
 * **Styling:** The styling is minimal, using simple CSS and inline styles for layout.
-* **Step Input:** Input validation is primarily handled by client-side logic (`Number()` and `min="1"`)
+* **Step Input:** Input validation is primarily handled by client-side logic (`Number()` and `min="1"`).

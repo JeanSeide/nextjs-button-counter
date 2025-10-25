@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Button Counter Project (React)
 
-## Getting Started
+## Project Description
+A small web application built with Next.js (App Router) that demonstrates core React concepts, including state management (`useState`), reusable components, prop passing, and accessible UI controls. The app features a counter component that allows users to increment, decrement, and reset the count, with a configurable step amount.
 
-First, run the development server:
+***
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## How to Run Locally
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This project requires **Node.js LTS** (version 18.x or later).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1.  **Install Dependencies:**
+    ```bash
+    npm install
+    ```
+2.  **Start the Development Server:**
+    ```bash
+    npm run dev
+    ```
+    The application will be accessible in your browser at: `http://localhost:3000`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+***
 
-## Learn More
+## How to Build and Start
 
-To learn more about Next.js, take a look at the following resources:
+To create a production-ready build of the application:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1.  **Build the Project:**
+    ```bash
+    npm run build
+    ```
+2.  **Start the Production Server:**
+    ```bash
+    npm start
+    ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+***
 
-## Deploy on Vercel
+## Features Implemented (MVP Checklist)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The reusable `Counter` component meets all specified requirements:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* **Counter Displays Count:** Correctly displays and updates the current count.
+* **Increment/Decrement by Step:** Buttons modify the count based on the current step value.
+* **Reset Functionality:** The Reset button returns the count (and step) to their respective `initialCount` and `initialStep` props.
+* **Step Input:** A numeric input controls the amount added or subtracted, and it enforces a minimum value of 1.
+* **Decrement Floor:** The decrement button is disabled if subtracting the step amount would result in a negative count.
+* **Prop Handling:** Respects `initialCount` and `initialStep` for component customization.
+* **Component Reuse:** The main page (`app/page.js`) renders two separate instances of the `Counter` component.
+
+***
+
+## Accessibility Checklist
+
+* **Semantic Elements:** Real `<button>` elements are used for all controls.
+* **`aria-live`:** The count display uses `aria-live="polite"` to announce changes for screen readers.
+* **Labels:** The step input has an associated `<label>`.
+* **Disabled State:** The disabled state of the decrement button is visually and semantically clear.
+
+***
+
+## Known Issues / Limitations
+
+* **Styling:** The styling is minimal, using simple CSS and inline styles for layout.
+* **Step Input:** Input validation is primarily handled by client-side logic (`Number()` and `min="1"`).
